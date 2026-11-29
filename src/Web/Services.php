@@ -36,6 +36,8 @@ use App\Modules\Maintenance\CronRunner;
 use App\Modules\Mandates\MandateService;
 use App\Modules\Notary\NotaryService;
 use App\Modules\Notifications\NotificationService;
+use App\Modules\Deadlines\CalendarExport;
+use App\Modules\Personal\PersonalService;
 use App\Modules\Search\DashboardService;
 use App\Modules\Search\SearchService;
 use App\Modules\Signatures\CurlTransport;
@@ -82,6 +84,8 @@ final class Services
     public readonly TaskService $tasks;
     public readonly CronRunner $cron;
     public readonly SearchService $search;
+    public readonly PersonalService $personal;
+    public readonly CalendarExport $calendar;
     public readonly DashboardService $dashboard;
     public readonly TemplateService $templates;
     public readonly Mailer $mailer;
@@ -122,6 +126,8 @@ final class Services
         $this->tasks = new TaskService($db, $this->ac, $this->audit);
         $this->cron = new CronRunner($db, $this->clock);
         $this->search = new SearchService($db, $this->ac, $this->audit);
+        $this->personal = new PersonalService($db, $this->ac);
+        $this->calendar = new CalendarExport($db, $this->ac, $this->audit, $this->clock);
         $this->dashboard = new DashboardService($db, $this->ac, $this->clock, $this->audit);
         $this->templates = new TemplateService($db, $this->ac, $this->audit, $this->contracts);
         $this->limiter = new RateLimiter($db, $this->clock);

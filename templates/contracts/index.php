@@ -18,8 +18,30 @@ $statusOpts = ['' => 'Alle Status'] + \App\Web\Format::STATUS;
     <div class="field"><label class="label" for="dept">Abteilung</label><select class="input" id="dept" name="department_id"><option value="">Alle</option><?php foreach ($departments as $id => $n): ?><option value="<?= (int) $id ?>"<?= (int) ($f['department_id'] ?? 0) === $id ? ' selected' : '' ?>><?= e($n) ?></option><?php endforeach; ?></select></div>
     <div class="field"><label class="label" for="end_to">Ende bis</label><input class="input" id="end_to" name="end_to" type="date" value="<?= e($f['end_to'] ?? '') ?>"></div>
     <div class="field"><label class="label" for="sort">Sortierung</label><select class="input" id="sort" name="sort"><?php foreach ($sorts as $k => $t): ?><option value="<?= e($k) ?>"<?= ($f['sort'] ?? 'updated') === $k ? ' selected' : '' ?>><?= e($t) ?></option><?php endforeach; ?></select></div>
+    <div class="field"><label class="check"><input type="checkbox" name="fav" value="1"<?= !empty($f['fav']) ? ' checked' : '' ?>> Nur Favoriten</label></div>
     <div class="field"><button class="btn btn-primary" type="submit"><i class="bx bx-search" aria-hidden="true"></i> Suchen</button></div>
   </form>
+  <?php
+  $activeFilters = array_diff_key(\App\Modules\Personal\PersonalService::cleanFilter($f ?? []), ['sort' => 1]);
+  if ($views !== [] || $activeFilters !== []): ?>
+  <div class="card views">
+    <h2 class="h3"><i class="bx bx-bookmarks" aria-hidden="true"></i> Gespeicherte Ansichten</h2>
+    <?php if ($views === []): ?><p class="muted small">Speichern Sie eine Suche samt Filtern, um sie später mit einem Klick wieder aufzurufen.</p><?php endif; ?>
+    <ul class="chips">
+      <?php foreach ($views as $vw): ?>
+        <li class="chip"><a href="/vertraege?<?= e(http_build_query($vw['filter'])) ?>"><?= e($vw['name']) ?></a><?= $ui->iconButton('/vertraege/ansichten/' . (int) $vw['id'] . '/loeschen', 'bx-x', 'Ansicht «' . $vw['name'] . '» löschen', 'btn btn-ghost btn-sm') ?></li>
+      <?php endforeach; ?>
+    </ul>
+    <?php if ($activeFilters !== []): ?>
+    <form method="post" action="/vertraege/ansichten" class="row-gap views-save">
+      <?= $ui->csrf() ?>
+      <?php foreach (\App\Modules\Personal\PersonalService::cleanFilter($f ?? []) as $k => $val): ?><input type="hidden" name="f_<?= e($k) ?>" value="<?= e($val) ?>"><?php endforeach; ?>
+      <div class="field grow"><label class="label" for="view_name">Aktuelle Suche speichern als</label><input class="input" id="view_name" name="name" maxlength="80" required placeholder="z. B. Auslaufende Mietverträge"></div>
+      <div class="field"><button class="btn btn-secondary" type="submit"><i class="bx bx-bookmark-plus" aria-hidden="true"></i> Speichern</button></div>
+    </form>
+    <?php endif; ?>
+  </div>
+  <?php endif; ?>
   <p class="muted" aria-live="polite"><?= (int) $result['total'] ?> Treffer<?= $result['pages'] > 1 ? ' · Seite ' . (int) $result['page'] . ' von ' . (int) $result['pages'] : '' ?>. Es werden nur Verträge angezeigt, auf die Sie Zugriff haben.</p>
   <?php if ($result['rows'] === []): ?>
     <div class="card empty">
@@ -34,10 +56,11 @@ $statusOpts = ['' => 'Alle Status'] + \App\Web\Format::STATUS;
     </div>
   <?php else: ?>
   <div class="table-wrap"><table class="table">
-    <thead><tr><th scope="col">Nummer</th><th scope="col">Titel</th><th scope="col">Art</th><th scope="col">Status</th><th scope="col">Ende</th><th scope="col" class="num">Wert</th></tr></thead>
+    <thead><tr><th scope="col"><span class="sr-only">Favorit</span></th><th scope="col">Nummer</th><th scope="col">Titel</th><th scope="col">Art</th><th scope="col">Status</th><th scope="col">Ende</th><th scope="col" class="num">Wert</th></tr></thead>
     <tbody>
     <?php foreach ($result['rows'] as $c): ?>
       <tr>
+        <td class="nowrap"><?= $ui->iconButton('/vertraege/' . (int) $c['id'] . '/favorit', (int) $c['is_fav'] > 0 ? 'bxs-star' : 'bx-star', (int) $c['is_fav'] > 0 ? 'Aus Favoriten entfernen' : 'Zu Favoriten hinzufügen', 'btn btn-ghost btn-sm star' . ((int) $c['is_fav'] > 0 ? ' is-on' : ''), ['zurueck' => '/vertraege' . ($query !== '' ? '?' . $query : '')], (int) $c['is_fav'] > 0) ?></td>
         <td class="nowrap"><a href="/vertraege/<?= (int) $c['id'] ?>"><?= e($c['contract_number']) ?></a></td>
         <td><?= e($c['title']) ?></td>
         <td><?= e($c['type_name']) ?></td>

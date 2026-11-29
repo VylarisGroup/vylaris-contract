@@ -69,7 +69,7 @@ $isActive = static fn (string $href, string $path): bool => $path === $href || (
 <title><?= e($v->title ?? 'Vertragsplattform') ?> – Vertragsplattform</title>
 <script src="/assets/boot.js"></script>
 <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="/assets/vendor/inter/inter.css">
+<?php if (is_file(dirname(__DIR__, 2) . '/public/assets/vendor/inter/inter.css')): ?><link rel="stylesheet" href="/assets/vendor/inter/inter.css"><?php endif; ?>
 <link rel="stylesheet" href="/assets/app.css">
 <link rel="stylesheet" href="/assets/vendor/boxicons/boxicons.min.css">
 <link rel="stylesheet" href="/brand.css?v=<?= e(substr(md5($brandHex), 0, 8)) ?>">
@@ -85,6 +85,9 @@ $isActive = static fn (string $href, string $path): bool => $path === $href || (
 <div class="backdrop" data-nav-close></div>
 <aside class="sidebar" id="mainnav">
   <div class="sidebar-head"><a href="/" class="brand"><span class="brand-tile"><i class="bx bx-file" aria-hidden="true"></i></span> <span>Vertragsplattform</span></a></div>
+  <?php if ($int && !$sysCtx): ?>
+  <div class="sidebar-search"><button type="button" class="palette-trigger" data-palette-open data-pages="<?= e(json_encode(array_map(static fn (array $n): array => ['label' => $n[1], 'href' => $n[0], 'icon' => $n[2]], array_values($nav)), JSON_UNESCAPED_UNICODE)) ?>"><i class="bx bx-search" aria-hidden="true"></i><span>Schnellsuche</span><kbd>Strg K</kbd></button></div>
+  <?php endif; ?>
   <nav class="mainnav" aria-label="Hauptnavigation">
     <?php
     $groups = [];
@@ -150,6 +153,7 @@ if ($helpSlug !== null && $p !== null && isset(\App\Web\HelpTopics::visibleFor($
 </footer>
 </div>
 <script src="/assets/app.js" defer></script>
+<?php if ($int && !$sysCtx): ?><script src="/assets/palette.js" defer></script><?php endif; ?>
 <script src="/assets/wizard.js" defer></script>
 <script src="/assets/passkey.js" defer></script>
 </body>

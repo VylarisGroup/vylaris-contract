@@ -74,6 +74,8 @@ final class TestApp
     public CronRunner $cron;
     public SearchService $search;
     public DashboardService $dashboard;
+    public \App\Modules\Personal\PersonalService $personal;
+    public \App\Modules\Deadlines\CalendarExport $calendar;
     public TemplateService $templates;
     public ArrayMailer $mailer;
     public \App\Modules\Connections\ConnectionService $connections;
@@ -103,6 +105,8 @@ final class TestApp
         $this->cron = new CronRunner($db, $this->clock);
         $this->search = new SearchService($db, $this->ac, $this->audit);
         $this->dashboard = new DashboardService($db, $this->ac, $this->clock, $this->audit);
+        $this->personal = new \App\Modules\Personal\PersonalService($db, $this->ac);
+        $this->calendar = new \App\Modules\Deadlines\CalendarExport($db, $this->ac, $this->audit, $this->clock);
         $this->templates = new TemplateService($db, $this->ac, $this->audit, $this->contracts);
         $this->limiter = new RateLimiter($db, $this->clock);
         $this->auth = new AuthService($db, $this->clock, $this->audit, $this->mailer, $this->limiter, \App\Core\Crypto::generateKey(), 'https://test.invalid');

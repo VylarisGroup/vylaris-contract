@@ -41,10 +41,11 @@ final class SearchService
         $sort = self::SORTS[(string) ($f['sort'] ?? 'updated')] ?? self::SORTS['updated'];
         $off = ($page - 1) * self::PAGE_SIZE;
         $rows = $this->db->all(
-            "SELECT DISTINCT c.id, c.contract_number, c.title, c.status, c.end_date, c.value_amount, c.value_currency, c.department_id, c.updated_at, ct.name AS type_name
+            "SELECT DISTINCT c.id, c.contract_number, c.title, c.status, c.end_date, c.value_amount, c.value_currency, c.department_id, c.updated_at, ct.name AS type_name,
+                    (SELECT COUNT(*) FROM contract_favorites ff WHERE ff.contract_id = c.id AND ff.user_id = ?) AS is_fav
                FROM contracts c JOIN contract_types ct ON ct.id = c.contract_type_id {$join}
               WHERE {$where} ORDER BY {$sort} LIMIT " . self::PAGE_SIZE . " OFFSET {$off}",
-            $params,
+            [$p->userId, ...$params],
         );
         return ['rows' => $rows, 'total' => $total, 'page' => $page, 'pages' => max(1, (int) ceil($total / self::PAGE_SIZE))];
     }
@@ -139,6 +140,10 @@ final class SearchService
         if (!empty($f['tag'])) {
             $where[] = 'EXISTS (SELECT 1 FROM contract_tags xct JOIN tags xt ON xt.id = xct.tag_id WHERE xct.contract_id = c.id AND xt.tenant_id = c.tenant_id AND xt.name = ?)';
             $params[] = (string) $f['tag'];
+        }
+        if (!empty($f['fav']) && !$p->isExternal()) {
+            $where[] = 'EXISTS (SELECT 1 FROM contract_favorites xf WHERE xf.contract_id = c.id AND xf.user_id = ?)';
+            $params[] = $p->userId;
         }
         if (!empty($f['counterparty_id'])) {
             $where[] = 'EXISTS (SELECT 1 FROM contract_parties xcp WHERE xcp.contract_id = c.id AND xcp.tenant_id = c.tenant_id AND xcp.counterparty_id = ?)';

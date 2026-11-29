@@ -63,6 +63,32 @@ a:hover{color:var(--brand-800)}
  .vmark a{color:var(--brand-600);opacity:.85;text-decoration:none;transition:opacity .2s}
  .vmark a:hover{opacity:1;text-decoration:underline}
  .vmark-fixed{@apply fixed bottom-1 left-2 z-50}
+ .star i{color:var(--muted)}
+ .star.is-on i{color:#d97706}
+ .star:hover i{color:#d97706}
+ .chips{@apply flex flex-wrap gap-2}
+ .chip{@apply inline-flex items-center gap-1 rounded-full py-0.5 pl-3 pr-1 text-sm;background:var(--brand-50);color:var(--brand-700)}
+ .chip a{text-decoration:none;font-weight:600}
+ .chip .btn{@apply px-1 py-0.5}
+ .views .views-save{@apply mt-2 items-end}
+ .sidebar-search{@apply px-3 pb-2}
+ .palette-trigger{@apply flex w-full cursor-pointer items-center gap-2 rounded-xl px-3 py-2 text-sm;background:var(--surface2);color:var(--muted);border:1px solid var(--border)}
+ .palette-trigger:hover{color:var(--text-strong);border-color:var(--brand-600)}
+ .palette-trigger span{@apply min-w-0 flex-1 truncate text-left}
+ .palette-trigger kbd{@apply shrink-0}
+ kbd{@apply whitespace-nowrap rounded-md px-1.5 py-0.5 text-xs font-semibold;background:var(--surface);color:var(--muted);border:1px solid var(--border)}
+ dialog.palette{@apply m-0 w-full max-w-xl rounded-2xl p-0;position:fixed;top:12vh;left:50%;transform:translateX(-50%);background:var(--surface);color:var(--text);border:1px solid var(--border);box-shadow:var(--shadow-lift)}
+ dialog.palette::backdrop{background:rgba(15,23,42,.45)}
+ .palette-field{@apply flex items-center gap-3 px-4 py-3;border-bottom:1px solid var(--border)}
+ .palette-field i{@apply text-xl;color:var(--muted)}
+ .palette-input{@apply grow border-0 bg-transparent text-base outline-none;color:var(--text-strong)}
+ .palette-list{@apply m-0 max-h-80 list-none overflow-y-auto p-2}
+ .palette-item a{@apply flex items-center gap-3 rounded-xl px-3 py-2 no-underline;color:var(--text)}
+ .palette-item a i{color:var(--muted)}
+ .palette-item.is-active a,.palette-item a:hover{background:var(--brand-50);color:var(--brand-700)}
+ .palette-item.is-active a i{color:var(--brand-600)}
+ .palette-kind{@apply ml-auto text-xs;color:var(--muted)}
+ .palette-hint{@apply m-0 px-4 py-2;border-top:1px solid var(--border)}
  .usermenu{@apply relative}
  .usermenu summary{@apply flex cursor-pointer list-none items-center gap-3 rounded-xl px-2 py-2;transition:background .2s}
  .usermenu summary::-webkit-details-marker{display:none}
@@ -168,7 +194,6 @@ a:hover{color:var(--brand-800)}
 
  /* ---------- Buttons ---------- */
  .btn{@apply relative inline-flex cursor-pointer select-none items-center justify-center gap-1.5 rounded-xl border-0 px-4 py-2.5 text-sm font-semibold no-underline;min-height:2.5rem;transition:transform .2s var(--ease-out),background .2s,box-shadow .2s,color .2s}
- .btn:active{transform:scale(.98)}
  .btn:disabled{opacity:.6;cursor:not-allowed}
  .btn-sm{@apply rounded-lg px-3 py-1.5 text-[13px];min-height:2.25rem}
  .btn-primary{background:var(--brand-600);color:#fff;box-shadow:0 6px 14px -6px var(--brand-600)}

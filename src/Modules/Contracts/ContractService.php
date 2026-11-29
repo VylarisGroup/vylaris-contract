@@ -230,6 +230,58 @@ final class ContractService
         return $id;
     }
 
+    /**
+     * Vertrag duplizieren: neuer Entwurf mit Eckdaten, Text, Parteien, Tags und Zusatzfeldern der Vorlage-Vertrags.
+     * Nicht kopiert werden Laufzeitdaten (Beginn/Ende), Freigaben, Signaturen, Dokumente, Fristen und Aufgaben –
+     * diese gehören zum einzelnen Vertrag. Die kopierende Person wird zuständige Person.
+     */
+    public function duplicate(Principal $p, int $sourceId): int
+    {
+        $this->ac->require($p, 'contract.create');
+        if ($p->isExternal()) {
+            throw new ForbiddenException();
+        }
+        $src = $this->get($p, $sourceId);
+        $tenantId = (int) $src['tenant_id'];
+        $deptId = $src['department_id'] === null ? null : (int) $src['department_id'];
+        if ($deptId !== null && !$p->can('tenant.manage') && !in_array($deptId, $p->departmentIds, true)) {
+            $deptId = null;
+        }
+        $title = mb_substr('Kopie von ' . $src['title'], 0, 255);
+        $newId = $this->create($p, [
+            'title' => $title,
+            'description' => $src['description'],
+            'contract_type_id' => (int) $src['contract_type_id'],
+            'owner_user_id' => $p->userId,
+            'department_id' => $deptId,
+            'governing_law' => $src['governing_law'],
+            'venue' => $src['venue'],
+            'notice_period_days' => $src['notice_period_days'],
+            'renewal_terms' => $src['renewal_terms'],
+            'auto_renew' => $src['auto_renew'],
+            'renewal_period_days' => $src['renewal_period_days'],
+            'value_amount' => $src['value_amount'],
+            'value_currency' => $src['value_currency'],
+            'payment_terms' => $src['payment_terms'],
+            'tags' => $src['tags'] ?? [],
+        ]);
+        // Parteien: nur noch aktive Gegenparteien übernehmen (die Verbindung wurde beim Ursprungsvertrag bereits geprüft).
+        $parties = [];
+        foreach ($src['parties'] as $pt) {
+            if ($this->db->one('SELECT id FROM counterparties WHERE id = ? AND tenant_id = ? AND archived_at IS NULL', [(int) $pt['counterparty_id'], $tenantId]) !== null) {
+                $parties[] = ['counterparty_id' => (int) $pt['counterparty_id'], 'role_label' => (string) $pt['role_label'], 'must_sign' => (int) $pt['must_sign'], 'sign_order' => (int) $pt['sign_order']];
+            }
+        }
+        $this->syncParties($tenantId, $newId, $parties);
+        $this->db->run('INSERT INTO custom_field_values (contract_id, field_id, value_text) SELECT ?, field_id, value_text FROM custom_field_values WHERE contract_id = ?', [$newId, $sourceId]);
+        $html = (string) $this->db->value('SELECT body_html FROM contract_versions WHERE id = ? AND contract_id = ?', [(int) $src['current_version_id'], $sourceId]);
+        if ($html !== '') {
+            $this->saveBody($p, $newId, $html, 'Kopie von ' . $src['contract_number']);
+        }
+        $this->audit->log('contract.duplicated', 'success', $tenantId, $p->userId, 'contract', $newId, ['source_contract_id' => $sourceId]);
+        return $newId;
+    }
+
     // ------------------------------------------------------------------ Lesen
 
     /** @return array<string,mixed> */

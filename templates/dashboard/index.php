@@ -39,6 +39,15 @@
       <ul class="list-plain"><?php foreach ($data['deadlines'] as $d): ?>
         <li><strong><?= e(fdate($d['due_date'])) ?></strong> – <a href="/vertraege/<?= (int) $d['contract_id'] ?>"><?= e($d['label']) ?></a> <span class="muted small"><?= e($d['contract_number']) ?></span></li>
       <?php endforeach; ?></ul>
+      <p><a class="btn btn-ghost btn-sm" href="/fristen/kalender.ics"><i class="bx bx-calendar-plus" aria-hidden="true"></i> Alle Fristen im Kalender (.ics)</a></p>
+    </div>
+    <div class="card">
+      <h2 class="h3"><i class="bx bx-star" aria-hidden="true"></i> Meine Favoriten</h2>
+      <?php if (($favorites ?? []) === []): ?><p class="muted">Noch keine Favoriten. Mit dem Stern in der Vertragsliste oder auf der Vertragsseite merken Sie sich Verträge.</p><?php endif; ?>
+      <ul class="list-plain"><?php foreach (($favorites ?? []) as $fv): ?>
+        <li><a href="/vertraege/<?= (int) $fv['id'] ?>"><?= e($fv['contract_number']) ?> – <?= e($fv['title']) ?></a> <span class="badge <?= e(status_class((string) $fv['status'])) ?>"><?= e(fstatus((string) $fv['status'])) ?></span></li>
+      <?php endforeach; ?></ul>
+      <?php if (($favorites ?? []) !== []): ?><p class="small"><a href="/vertraege?fav=1">Alle Favoriten anzeigen</a></p><?php endif; ?>
     </div>
     <div class="card">
       <h2 class="h3"><i class="bx bx-time-five" aria-hidden="true"></i> Laufen bald aus</h2>

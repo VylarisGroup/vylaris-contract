@@ -7,7 +7,7 @@
 <title><?= e($v->title ?? 'Vertragsplattform') ?> – Vertragsplattform</title>
 <script src="/assets/boot.js"></script>
 <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="/assets/vendor/inter/inter.css">
+<?php if (is_file(dirname(__DIR__, 2) . '/public/assets/vendor/inter/inter.css')): ?><link rel="stylesheet" href="/assets/vendor/inter/inter.css"><?php endif; ?>
 <link rel="stylesheet" href="/assets/app.css">
 <link rel="stylesheet" href="/assets/vendor/boxicons/boxicons.min.css">
 <?php $brandHex = isset($brand) && preg_match('/^#[0-9a-fA-F]{6}$/', (string) $brand) === 1 ? (string) $brand : '#4f46e5'; ?>

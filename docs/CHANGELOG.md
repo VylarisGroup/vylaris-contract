@@ -3,6 +3,24 @@
 Dieser Verlauf wird nach einem Update beim ersten Login in die Verwaltung angezeigt (Seite «Neuigkeiten»). Format je Version:
 `## Version – Datum`, optional eine Kurzbeschreibung, darunter Abschnitte `### Neu`, `### Verbessert`, `### Behoben`, `### Wichtig`.
 
+## 1.14.0 – 2026-11-29
+Fünf Arbeitshilfen für den Alltag mit vielen Verträgen.
+
+### Neu
+- **Favoriten:** Verträge mit dem Stern merken (Liste und Vertragsseite), Filter «Nur Favoriten», Karte «Meine Favoriten» auf der Übersicht. Favoriten sind persönlich und zeigen nur Verträge, auf die Sie Zugriff haben.
+- **Gespeicherte Ansichten:** Suche und Filter der Vertragsliste unter einem Namen speichern und per Klick wieder aufrufen (bis 20 je Person).
+- **Vertrag duplizieren:** Kopie als neuer Entwurf mit Konditionen, Text, Parteien, Tags und Zusatzfeldern; Laufzeit, Freigaben, Signaturen, Dokumente, Fristen und Aufgaben werden nicht kopiert.
+- **Kalender-Export (.ics):** offene Fristen aller sichtbaren Verträge oder eines einzelnen Vertrags als Kalenderdatei mit Erinnerung.
+- **Schnellsuche:** Strg+K (Cmd+K) oder «/» öffnet eine Suche über Seiten und Verträge mit Tastaturbedienung.
+- Neue Anleitung «Schneller arbeiten».
+
+### Verbessert
+- Buttons haben beim Anklicken keinen Eindrück-Effekt mehr.
+- Die Schriftdatei Inter wird nur noch eingebunden, wenn sie vorhanden ist (keine Fehlermeldung im Browser bei fehlender Datei).
+
+### Wichtig
+- Datenbankänderung: Migration 009 (automatisch beim Update, rein additiv): Tabellen für Favoriten und gespeicherte Ansichten.
+
 ## 1.13.3 – 2026-10-24
 Hilfe bei fehlendem Setup-Schlüssel.
 

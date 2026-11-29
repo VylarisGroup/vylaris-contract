@@ -16,7 +16,7 @@ final class ContractController extends Controller
     private function filters(Request $r): array
     {
         $f = [];
-        foreach (['q', 'status', 'tag', 'sort', 'scope'] as $k) {
+        foreach (['q', 'status', 'tag', 'sort', 'scope', 'fav'] as $k) {
             $v = $r->string($k);
             if ($v !== '') {
                 $f[$k] = $v;
@@ -44,6 +44,7 @@ final class ContractController extends Controller
         $result = $this->s()->search->search($p, $f, max(1, $r->int('seite', 1)));
         $tid = $p->tenantId;
         return $this->render($p->isExternal() ? 'portal/contracts' : 'contracts/index', [
+            'views' => $p->isExternal() ? [] : $this->s()->personal->views($p),
             'result' => $result,
             'f' => $f,
             'types' => $tid !== null ? $this->s()->reads->contractTypes($tid) : [],
@@ -157,6 +158,7 @@ final class ContractController extends Controller
             'comments' => $this->s()->comments->list($p, $id),
             'preview' => $this->s()->documents->previewHtml($p, $id),
             'statusLabel' => StatusMachine::allowedFrom((string) $c['status']),
+            'isFav' => !$p->isExternal() && $this->s()->personal->isFavorite($p, $id),
         ];
         if ($p->isExternal()) {
             return $this->render('portal/contract', $data);
@@ -214,6 +216,70 @@ final class ContractController extends Controller
             $this->s()->contracts->saveBody($this->p(), $id, (string) ($r->post['body'] ?? ''), $r->string('change_note') ?: null);
             return "/vertraege/{$id}";
         });
+    }
+
+    /** @param array<string,mixed> $params */
+    public function toggleFavorite(Request $r, array $params): Response
+    {
+        $id = $this->id($params);
+        $back = $this->safeBack($r->string('zurueck'), "/vertraege/{$id}");
+        return $this->act($r, $back, null, function () use ($id): void {
+            $on = $this->s()->personal->toggleFavorite($this->p(), $id);
+            $this->x->session->flash('success', $on ? 'Zu den Favoriten hinzugefügt.' : 'Aus den Favoriten entfernt.');
+        });
+    }
+
+    /** @param array<string,mixed> $params */
+    public function duplicate(Request $r, array $params): Response
+    {
+        $id = $this->id($params);
+        return $this->act($r, "/vertraege/{$id}", null, function () use ($id): string {
+            $new = $this->s()->contracts->duplicate($this->p(), $id);
+            $this->x->session->flash('success', 'Kopie angelegt. Beginn und Ende wurden nicht übernommen – bitte Laufzeit und Parteien prüfen.');
+            return '/vertraege/' . $new . '/bearbeiten';
+        });
+    }
+
+    /** @param array<string,mixed> $params */
+    public function saveView(Request $r, array $params = []): Response
+    {
+        $filter = [];
+        foreach (\App\Modules\Personal\PersonalService::FILTER_KEYS as $k) {
+            $v = $r->string('f_' . $k);
+            if ($v !== '') {
+                $filter[$k] = $v;
+            }
+        }
+        $back = '/vertraege' . ($filter !== [] ? '?' . http_build_query($filter) : '');
+        return $this->act($r, $back, null, function () use ($r, $filter, $back): string {
+            $this->s()->personal->saveView($this->p(), $r->string('name'), $filter);
+            $this->x->session->flash('success', 'Ansicht gespeichert.');
+            return $back;
+        });
+    }
+
+    /** @param array<string,mixed> $params */
+    public function deleteView(Request $r, array $params): Response
+    {
+        $id = $this->id($params);
+        return $this->act($r, '/vertraege', 'Ansicht gelöscht.', fn () => $this->s()->personal->deleteView($this->p(), $id));
+    }
+
+    /** @param array<string,mixed> $params */
+    public function calendar(Request $r, array $params = []): Response
+    {
+        $cid = $r->int('vertrag') > 0 ? $r->int('vertrag') : null;
+        if ($cid !== null) {
+            $this->s()->ac->contract($this->p(), $cid, 'view');
+        }
+        $ics = $this->s()->calendar->export($this->p(), $cid, (string) $this->s()->config->get('APP_URL', ''));
+        return $this->bytes($ics, 'vertragsfristen-' . gmdate('Ymd') . '.ics', 'text/calendar; charset=utf-8');
+    }
+
+    /** Nur interne Pfade als Rücksprungziel zulassen (kein Open Redirect). */
+    private function safeBack(string $to, string $fallback): string
+    {
+        return preg_match('#^/(vertraege|)(\?[A-Za-z0-9_=&%.\-+]*)?$#', $to) === 1 && !str_contains($to, '//') ? ($to === '' ? $fallback : $to) : $fallback;
     }
 
     /** @param array<string,mixed> $params */

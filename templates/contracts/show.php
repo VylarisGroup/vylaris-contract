@@ -19,6 +19,8 @@ $latestVersion = $c['versions'][0] ?? null;
         <?php if ($holds !== []): ?><span class="badge badge-bad"><i class="bx bx-lock-alt" aria-hidden="true"></i> Rechtliche Sperre</span><?php endif; ?></p>
     </div>
     <div class="row-gap">
+      <?= $ui->iconButton('/vertraege/' . $id . '/favorit', $isFav ? 'bxs-star' : 'bx-star', $isFav ? 'Aus Favoriten entfernen' : 'Zu Favoriten hinzufügen', 'btn btn-secondary star' . ($isFav ? ' is-on' : ''), [], $isFav) ?>
+      <?php if ($p->can('contract.create')): ?><?= $ui->action('/vertraege/' . $id . '/duplizieren', 'Duplizieren', 'bx-copy', 'btn btn-secondary', 'Eine Kopie als neuen Entwurf anlegen? Text, Parteien und Konditionen werden übernommen; Beginn, Ende, Freigaben und Signaturen nicht.') ?><?php endif; ?>
       <?php if ($can['edit'] && $status === 'draft'): ?><a class="btn btn-primary" href="/vertraege/<?= $id ?>/bearbeiten"><i class="bx bx-edit" aria-hidden="true"></i> Bearbeiten</a><?php endif; ?>
       <?php if ($can['export']): ?>
         <a class="btn btn-secondary" href="/vertraege/<?= $id ?>/export/pdf"><i class="bx bxs-file-pdf" aria-hidden="true"></i> PDF</a>
@@ -208,6 +210,7 @@ $latestVersion = $c['versions'][0] ?? null;
         <li class="row-between"><span><strong><?= e(fdate($d['due_date'])) ?></strong> – <?= e($d['label']) ?> <span class="badge badge-neutral"><?= e($d['status'] === 'open' ? 'offen' : ($d['status'] === 'done' ? 'erledigt' : $d['status'])) ?></span></span>
           <?php if ($can['deadline'] && $d['status'] === 'open'): ?><?= $ui->action('/fristen/' . (int) $d['id'] . '/status', 'Erledigt', 'bx-check', 'btn btn-ghost btn-sm', null, ['contract_id' => $id, 'status' => 'done']) ?><?php endif; ?></li>
       <?php endforeach; ?></ul>
+      <p><a class="btn btn-ghost btn-sm" href="/fristen/kalender.ics?vertrag=<?= $id ?>"><i class="bx bx-calendar-plus" aria-hidden="true"></i> Fristen dieses Vertrags im Kalender (.ics)</a></p>
       <p class="muted small">Kündigungs- und Ablauffristen werden automatisch berechnet (ohne Berücksichtigung von Feiertagen/Wochenenden – bitte verbindlich prüfen).</p>
       <?php if ($can['deadline']): ?>
         <?= $ui->form('/vertraege/' . $id . '/fristen',

@@ -71,6 +71,7 @@ final class PurgeService
                     'DELETE FROM contract_tasks WHERE contract_id = ?',
                     'DELETE FROM contract_deadlines WHERE contract_id = ?',
                     'DELETE FROM external_mandate_contracts WHERE contract_id = ?',
+                    'DELETE FROM contract_favorites WHERE contract_id = ?',
                     'DELETE FROM contract_acl WHERE contract_id = ?',
                     'DELETE FROM contract_parties WHERE contract_id = ?',
                     'DELETE FROM contract_tags WHERE contract_id = ?',

@@ -102,4 +102,15 @@ final class Ui
             . '<button type="submit" class="' . e($class) . '"' . ($confirm !== null ? ' data-confirm="' . e($confirm) . '"' : '') . '>'
             . ($icon !== '' ? '<i class="bx ' . e($icon) . '" aria-hidden="true"></i> ' : '') . e($label) . '</button></form>';
     }
+
+    /** Reiner Symbol-Button als eigenes Formular (z. B. Stern); der Name steht für Screenreader und als Tooltip. */
+    public function iconButton(string $action, string $icon, string $name, string $class = 'btn btn-ghost btn-sm', array $hidden = [], bool $pressed = false): string
+    {
+        $h = '';
+        foreach ($hidden as $k => $v) {
+            $h .= '<input type="hidden" name="' . e($k) . '" value="' . e($v) . '">';
+        }
+        return '<form method="post" action="' . e($action) . '" class="inline">' . $this->csrf() . $h
+            . '<button type="submit" class="' . e($class) . '" title="' . e($name) . '" aria-label="' . e($name) . '" aria-pressed="' . ($pressed ? 'true' : 'false') . '"><i class="bx ' . e($icon) . '" aria-hidden="true"></i></button></form>';
+    }
 }

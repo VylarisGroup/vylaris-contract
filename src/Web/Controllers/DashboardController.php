@@ -20,6 +20,7 @@ final class DashboardController extends Controller
         return $this->render($p->isExternal() ? 'portal/home' : 'dashboard/index', [
             'data' => $this->s()->dashboard->overview($p),
             'an' => $p->isExternal() ? null : $this->s()->dashboard->analytics($p),
+            'favorites' => $p->isExternal() ? [] : $this->s()->personal->favorites($p),
             'notary' => $p->userType === 'notary' ? $this->s()->notary->listFor($p) : [],
         ]);
     }

@@ -10,6 +10,7 @@
   - [Freigabe beantragen und erteilen](#vertrag-freigabe)
   - [Einen Vertrag unterzeichnen lassen](#vertrag-signieren)
   - [Fristen, Aufgaben und Erinnerungen](#fristen)
+  - [Schneller arbeiten: Favoriten, Ansichten, Schnellsuche, Kopie und Kalender](#arbeitshilfen)
   - [Gegenparteien und Mandanten-Code](#gegenparteien)
   - [Mit Vorlagen und Klauseln arbeiten](#vorlagen)
 - **Verwaltung eines Mandanten**
@@ -125,6 +126,22 @@ Dauer: ca. 3 Min. · für Mitarbeitende
 > **Gut zu wissen**
 > - Erinnerungen werden nicht doppelt verschickt.
 > - Laufen Fristen nicht, meldet die Diagnose der Systemadministration, dass der Cronjob fehlt.
+
+<a id="arbeitshilfen"></a>
+### Schneller arbeiten: Favoriten, Ansichten, Schnellsuche, Kopie und Kalender
+
+_Kleine Helfer, die den Alltag mit vielen Verträgen abkürzen._  
+Dauer: ca. 3 Min. · für Mitarbeitende
+
+1. **Favoriten merken** – Mit dem Stern in der Vertragsliste oder auf der Vertragsseite merken Sie sich Verträge. Ihre Favoriten sehen Sie auf der Übersicht und in der Liste mit «Nur Favoriten». Favoriten gehören nur Ihnen; verlieren Sie den Zugriff auf einen Vertrag, verschwindet er auch aus Ihrer Merkliste.
+2. **Ansichten speichern** – Haben Sie in der Vertragsliste gesucht oder gefiltert, speichern Sie die Einstellung unter «Aktuelle Suche speichern als» mit einem Namen. Gespeicherte Ansichten erscheinen als Schaltflächen über der Liste (höchstens 20 pro Person).
+3. **Schnellsuche nutzen** – Mit Strg+K (auf dem Mac Cmd+K) oder der Taste «/» öffnet sich die Schnellsuche. Tippen Sie einen Seitennamen oder die Nummer bzw. den Titel eines Vertrags, wählen Sie mit den Pfeiltasten und bestätigen Sie mit Enter.
+4. **Vertrag duplizieren** – Auf der Vertragsseite legt «Duplizieren» einen neuen Entwurf an: Eckdaten, Text, Parteien, Tags und Zusatzfelder werden übernommen, die zuständige Person sind Sie. Beginn, Ende, Freigaben, Signaturen, Dokumente, Fristen und Aufgaben werden bewusst nicht kopiert.
+5. **Fristen im Kalender** – Auf der Übersicht («Alle Fristen im Kalender») und auf jeder Vertragsseite laden Sie offene Fristen als .ics-Datei herunter und importieren sie in Outlook, Apple oder Google Kalender. Es ist ein Download, kein laufendes Abo: Bei Änderungen laden Sie die Datei neu.
+
+> **Gut zu wissen**
+> - Die Fristen im Kalender sind Hilfen. Verbindlich sind die Fristen auf der Vertragsseite und der Vertragstext.
+> - Die Kopie trägt den Titel «Kopie von …» – benennen Sie sie beim Bearbeiten um.
 
 <a id="gegenparteien"></a>
 ### Gegenparteien und Mandanten-Code

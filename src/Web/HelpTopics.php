@@ -102,6 +102,19 @@ final class HelpTopics
                 'tips' => ['Erinnerungen werden nicht doppelt verschickt.', 'Laufen Fristen nicht, meldet die Diagnose der Systemadministration, dass der Cronjob fehlt.'],
                 'related' => ['vertrag-erfassen'],
             ],
+            'arbeitshilfen' => [
+                'title' => 'Schneller arbeiten: Favoriten, Ansichten, Schnellsuche, Kopie und Kalender', 'group' => 'vertraege', 'audience' => 'internal', 'icon' => 'bx-bolt-circle', 'time' => '3 Min.',
+                'summary' => 'Kleine Helfer, die den Alltag mit vielen Verträgen abkürzen.',
+                'steps' => [
+                    ['Favoriten merken', 'Mit dem Stern in der Vertragsliste oder auf der Vertragsseite merken Sie sich Verträge. Ihre Favoriten sehen Sie auf der Übersicht und in der Liste mit «Nur Favoriten». Favoriten gehören nur Ihnen; verlieren Sie den Zugriff auf einen Vertrag, verschwindet er auch aus Ihrer Merkliste.'],
+                    ['Ansichten speichern', 'Haben Sie in der Vertragsliste gesucht oder gefiltert, speichern Sie die Einstellung unter «Aktuelle Suche speichern als» mit einem Namen. Gespeicherte Ansichten erscheinen als Schaltflächen über der Liste (höchstens 20 pro Person).'],
+                    ['Schnellsuche nutzen', 'Mit Strg+K (auf dem Mac Cmd+K) oder der Taste «/» öffnet sich die Schnellsuche. Tippen Sie einen Seitennamen oder die Nummer bzw. den Titel eines Vertrags, wählen Sie mit den Pfeiltasten und bestätigen Sie mit Enter.'],
+                    ['Vertrag duplizieren', 'Auf der Vertragsseite legt «Duplizieren» einen neuen Entwurf an: Eckdaten, Text, Parteien, Tags und Zusatzfelder werden übernommen, die zuständige Person sind Sie. Beginn, Ende, Freigaben, Signaturen, Dokumente, Fristen und Aufgaben werden bewusst nicht kopiert.'],
+                    ['Fristen im Kalender', 'Auf der Übersicht («Alle Fristen im Kalender») und auf jeder Vertragsseite laden Sie offene Fristen als .ics-Datei herunter und importieren sie in Outlook, Apple oder Google Kalender. Es ist ein Download, kein laufendes Abo: Bei Änderungen laden Sie die Datei neu.'],
+                ],
+                'tips' => ['Die Fristen im Kalender sind Hilfen. Verbindlich sind die Fristen auf der Vertragsseite und der Vertragstext.', 'Die Kopie trägt den Titel «Kopie von …» – benennen Sie sie beim Bearbeiten um.'],
+                'related' => ['vertrag-erfassen'],
+            ],
             'gegenparteien' => [
                 'title' => 'Gegenparteien und Mandanten-Code', 'group' => 'vertraege', 'audience' => 'internal', 'icon' => 'bx-buildings', 'time' => '3 Min.',
                 'summary' => 'Gegenparteien werden nicht mehr angelegt, sondern über den Mandanten-Code verbunden.',

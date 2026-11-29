@@ -259,6 +259,9 @@ final class App
         $r->get('/vertraege', $h(C\ContractController::class, 'index'), $auth);
         $r->get('/uebersicht/export.csv', $h(C\DashboardController::class, 'exportCsv'), $int);
         $r->get('/vertraege/export.csv', $h(C\ContractController::class, 'exportCsv'), $int);
+        $r->get('/fristen/kalender.ics', $h(C\ContractController::class, 'calendar'), $int);
+        $r->post('/vertraege/ansichten', $h(C\ContractController::class, 'saveView'), $int);
+        $r->post('/vertraege/ansichten/{id}/loeschen', $h(C\ContractController::class, 'deleteView'), $int);
         $r->get('/vertraege/vorschlaege', $h(C\ContractController::class, 'suggest'), $int);
 
         // Verträge (intern)
@@ -269,6 +272,8 @@ final class App
         $r->get('/vertraege/{id}/bearbeiten', $h(C\ContractController::class, 'editForm'), $int);
         $r->post('/vertraege/{id}/bearbeiten', $h(C\ContractController::class, 'update'), $int);
         $r->post('/vertraege/{id}/text', $h(C\ContractController::class, 'saveBody'), $int);
+        $r->post('/vertraege/{id}/favorit', $h(C\ContractController::class, 'toggleFavorite'), $int);
+        $r->post('/vertraege/{id}/duplizieren', $h(C\ContractController::class, 'duplicate'), $int);
         $r->post('/vertraege/{id}/archivieren', $h(C\ContractController::class, 'archive'), $int);
         $r->post('/vertraege/{id}/nachtrag', $h(C\ContractController::class, 'amendment'), $int);
         $r->post('/vertraege/{id}/kommentare', $h(C\ContractController::class, 'comment'), $auth);
